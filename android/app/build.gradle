@@ -1,0 +1,32 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "com.aagteknolojileri.ciscocode"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.aagteknolojileri.ciscocode"
+        minSdk 23
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    sourceSets {
+        main {
+            assets.srcDirs += "$buildDir/generated/webapp"
+        }
+    }
+}
+
+tasks.register("copyWebApp", Copy) {
+    from(rootProject.file("../index.html"))
+    into("$buildDir/generated/webapp")
+    rename { "index.html" }
+}
+
+tasks.named("preBuild").configure {
+    dependsOn(tasks.named("copyWebApp"))
+}
